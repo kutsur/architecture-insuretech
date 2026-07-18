@@ -1,0 +1,102 @@
+=== HPA describe (RPS-based, финальное состояние) ===
+Name:                                  scaletestapp-rps
+Namespace:                             default
+Labels:                                <none>
+Annotations:                           <none>
+CreationTimestamp:                     Wed, 15 Jul 2026 18:04:41 +0200
+Reference:                             Deployment/scaletestapp
+Metrics:                               ( current / target )
+  "http_requests_per_second" on pods:  16772m / 20
+Min replicas:                          1
+Max replicas:                          10
+Deployment pods:                       3 current / 3 desired
+Conditions:
+  Type            Status  Reason              Message
+  ----            ------  ------              -------
+  AbleToScale     True    ReadyForNewScale    recommended size matches current size
+  ScalingActive   True    ValidMetricFound    the HPA was able to successfully calculate a replica count from pods metric http_requests_per_second
+  ScalingLimited  False   DesiredWithinRange  the desired count is within the acceptable range
+Events:
+  Type    Reason             Age    From                       Message
+  ----    ------             ----   ----                       -------
+  Normal  SuccessfulRescale  2m24s  horizontal-pod-autoscaler  New size: 2; reason: pods metric http_requests_per_second above target
+  Normal  SuccessfulRescale  98s    horizontal-pod-autoscaler  New size: 3; reason: pods metric http_requests_per_second above target
+
+=== События масштабирования ===
+LAST SEEN   TYPE     REASON              OBJECT                                     MESSAGE
+2m24s       Normal   SuccessfulRescale   horizontalpodautoscaler/scaletestapp-rps   New size: 2; reason: pods metric http_requests_per_second above target
+98s         Normal   SuccessfulRescale   horizontalpodautoscaler/scaletestapp-rps   New size: 3; reason: pods metric http_requests_per_second above target
+
+=== Текущие поды ===
+NAME                            READY   STATUS    RESTARTS   AGE     IP            NODE       NOMINATED NODE   READINESS GATES
+scaletestapp-558475dcbc-979vd   1/1     Running   0          98s     10.244.0.19   minikube   <none>           <none>
+scaletestapp-558475dcbc-btmjp   1/1     Running   0          2m24s   10.244.0.18   minikube   <none>           <none>
+scaletestapp-558475dcbc-z7w6r   1/1     Running   0          14m     10.244.0.13   minikube   <none>           <none>
+
+=== Полная временная трасса (RPS -> реплики) ===
+18:05:54 | scaletestapp-rps   Deployment/scaletestapp   0/20   1     10    1     73s | running=1
+18:05:57 | scaletestapp-rps   Deployment/scaletestapp   973m/20   1     10    1     76s | running=1
+18:06:01 | scaletestapp-rps   Deployment/scaletestapp   973m/20   1     10    1     80s | running=1
+18:06:04 | scaletestapp-rps   Deployment/scaletestapp   973m/20   1     10    1     83s | running=1
+18:06:07 | scaletestapp-rps   Deployment/scaletestapp   973m/20   1     10    1     86s | running=1
+18:06:10 | scaletestapp-rps   Deployment/scaletestapp   973m/20   1     10    1     89s | running=1
+18:06:13 | scaletestapp-rps   Deployment/scaletestapp   7404m/20   1     10    1     92s | running=1
+18:06:17 | scaletestapp-rps   Deployment/scaletestapp   7404m/20   1     10    1     96s | running=1
+18:06:20 | scaletestapp-rps   Deployment/scaletestapp   7404m/20   1     10    1     99s | running=1
+18:06:23 | scaletestapp-rps   Deployment/scaletestapp   7404m/20   1     10    1     102s | running=1
+18:06:26 | scaletestapp-rps   Deployment/scaletestapp   7404m/20   1     10    1     105s | running=1
+18:06:29 | scaletestapp-rps   Deployment/scaletestapp   13789m/20   1     10    1     108s | running=1
+18:06:32 | scaletestapp-rps   Deployment/scaletestapp   13789m/20   1     10    1     111s | running=1
+18:06:35 | scaletestapp-rps   Deployment/scaletestapp   13789m/20   1     10    1     115s | running=1
+18:06:39 | scaletestapp-rps   Deployment/scaletestapp   13789m/20   1     10    1     118s | running=1
+18:06:42 | scaletestapp-rps   Deployment/scaletestapp   13789m/20   1     10    1     2m1s | running=1
+18:06:45 | scaletestapp-rps   Deployment/scaletestapp   20205m/20   1     10    1     2m4s | running=1
+18:06:48 | scaletestapp-rps   Deployment/scaletestapp   20205m/20   1     10    1     2m7s | running=1
+18:06:51 | scaletestapp-rps   Deployment/scaletestapp   20205m/20   1     10    1     2m10s | running=1
+18:06:54 | scaletestapp-rps   Deployment/scaletestapp   20205m/20   1     10    1     2m14s | running=1
+18:06:58 | scaletestapp-rps   Deployment/scaletestapp   26877m/20   1     10    1     2m17s | running=1
+18:07:01 | scaletestapp-rps   Deployment/scaletestapp   26877m/20   1     10    1     2m20s | running=2
+18:07:04 | scaletestapp-rps   Deployment/scaletestapp   26877m/20   1     10    1     2m23s | running=2
+18:07:07 | scaletestapp-rps   Deployment/scaletestapp   26877m/20   1     10    1     2m26s | running=2
+18:07:10 | scaletestapp-rps   Deployment/scaletestapp   26877m/20   1     10    1     2m29s | running=2
+18:07:14 | scaletestapp-rps   Deployment/scaletestapp   33402m/20   1     10    2     2m33s | running=2
+18:07:17 | scaletestapp-rps   Deployment/scaletestapp   33402m/20   1     10    2     2m36s | running=2
+18:07:20 | scaletestapp-rps   Deployment/scaletestapp   33402m/20   1     10    2     2m39s | running=2
+18:07:23 | scaletestapp-rps   Deployment/scaletestapp   33402m/20   1     10    2     2m42s | running=2
+18:07:26 | scaletestapp-rps   Deployment/scaletestapp   33402m/20   1     10    2     2m45s | running=2
+18:07:29 | scaletestapp-rps   Deployment/scaletestapp   20011m/20   1     10    2     2m49s | running=2
+18:07:33 | scaletestapp-rps   Deployment/scaletestapp   20011m/20   1     10    2     2m52s | running=2
+18:07:36 | scaletestapp-rps   Deployment/scaletestapp   20011m/20   1     10    2     2m55s | running=2
+18:07:39 | scaletestapp-rps   Deployment/scaletestapp   20011m/20   1     10    2     2m58s | running=2
+18:07:42 | scaletestapp-rps   Deployment/scaletestapp   20011m/20   1     10    2     3m1s | running=2
+18:07:45 | scaletestapp-rps   Deployment/scaletestapp   23293m/20   1     10    2     3m4s | running=3
+18:07:48 | scaletestapp-rps   Deployment/scaletestapp   23293m/20   1     10    2     3m8s | running=3
+18:07:52 | scaletestapp-rps   Deployment/scaletestapp   23293m/20   1     10    2     3m11s | running=3
+18:07:55 | scaletestapp-rps   Deployment/scaletestapp   23293m/20   1     10    2     3m14s | running=3
+18:07:58 | scaletestapp-rps   Deployment/scaletestapp   24768m/20   1     10    3     3m17s | running=3
+18:08:01 | scaletestapp-rps   Deployment/scaletestapp   24768m/20   1     10    3     3m20s | running=3
+18:08:04 | scaletestapp-rps   Deployment/scaletestapp   24768m/20   1     10    3     3m23s | running=3
+18:08:07 | scaletestapp-rps   Deployment/scaletestapp   24768m/20   1     10    3     3m27s | running=3
+18:08:11 | scaletestapp-rps   Deployment/scaletestapp   24768m/20   1     10    3     3m30s | running=3
+18:08:14 | scaletestapp-rps   Deployment/scaletestapp   16579m/20   1     10    3     3m33s | running=3
+18:08:17 | scaletestapp-rps   Deployment/scaletestapp   16579m/20   1     10    3     3m36s | running=3
+18:08:20 | scaletestapp-rps   Deployment/scaletestapp   16579m/20   1     10    3     3m39s | running=3
+18:08:23 | scaletestapp-rps   Deployment/scaletestapp   16579m/20   1     10    3     3m42s | running=3
+18:08:26 | scaletestapp-rps   Deployment/scaletestapp   16579m/20   1     10    3     3m45s | running=3
+18:08:30 | scaletestapp-rps   Deployment/scaletestapp   16665m/20   1     10    3     3m49s | running=3
+18:08:33 | scaletestapp-rps   Deployment/scaletestapp   16665m/20   1     10    3     3m52s | running=3
+18:08:36 | scaletestapp-rps   Deployment/scaletestapp   16665m/20   1     10    3     3m55s | running=3
+18:08:39 | scaletestapp-rps   Deployment/scaletestapp   16665m/20   1     10    3     3m58s | running=3
+18:08:43 | scaletestapp-rps   Deployment/scaletestapp   16665m/20   1     10    3     4m2s | running=3
+18:08:46 | scaletestapp-rps   Deployment/scaletestapp   16724m/20   1     10    3     4m5s | running=3
+18:08:49 | scaletestapp-rps   Deployment/scaletestapp   16724m/20   1     10    3     4m8s | running=3
+18:08:52 | scaletestapp-rps   Deployment/scaletestapp   16724m/20   1     10    3     4m11s | running=3
+18:08:55 | scaletestapp-rps   Deployment/scaletestapp   16724m/20   1     10    3     4m14s | running=3
+18:08:58 | scaletestapp-rps   Deployment/scaletestapp   16795m/20   1     10    3     4m18s | running=3
+18:09:02 | scaletestapp-rps   Deployment/scaletestapp   16795m/20   1     10    3     4m21s | running=3
+18:09:05 | scaletestapp-rps   Deployment/scaletestapp   16795m/20   1     10    3     4m24s | running=3
+18:09:08 | scaletestapp-rps   Deployment/scaletestapp   16795m/20   1     10    3     4m27s | running=3
+18:09:11 | scaletestapp-rps   Deployment/scaletestapp   16795m/20   1     10    3     4m30s | running=3
+18:09:14 | scaletestapp-rps   Deployment/scaletestapp   16772m/20   1     10    3     4m33s | running=3
+18:09:17 | scaletestapp-rps   Deployment/scaletestapp   16772m/20   1     10    3     4m36s | running=3
+18:09:21 | scaletestapp-rps   Deployment/scaletestapp   16772m/20   1     10    3     4m40s | running=3
